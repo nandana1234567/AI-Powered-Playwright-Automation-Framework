@@ -9,42 +9,15 @@ export async function createJiraBug(
 
     const jira = await connectJira();
 
-    const response = await jira.post('issue', {
-    headers: {
-        'X-Atlassian-Token': 'no-check'
-    },
-    data: {
-        fields: {
-            project: {
-                key: process.env.JIRA_PROJECT_KEY
-            },
-            summary: 'Playwright Jira connection test',
-            issuetype: {
-                name: 'Bug'
-            }
-        }
-    }
-});
-
-console.log('Status:', response.status());
-console.log('URL:', response.url());
-console.log('Content-Type:', response.headers()['content-type']);
-console.log('Response:', (await response.text()).substring(0, 1000));
-
     try {
+
         const response = await jira.post('issue', {
-            headers: {
-                'X-Atlassian-Token': 'no-check'
-            },
             data: {
                 fields: {
                     project: {
-                        key: process.env.JIRA_PROJECT_KEY
+                        key: process.env.JIRA_PROJECT_KEY || 'PWA'
                     },
                     summary: summary,
-                    issuetype: {
-                        name: 'Bug'
-                    },
                     description: {
                         type: 'doc',
                         version: 1,
@@ -69,22 +42,26 @@ console.log('Response:', (await response.text()).substring(0, 1000));
                             }
                         ]
                     },
-                    labels: ['playwright', 'automation']
+                    issuetype: {
+                        name: 'Bug'
+                    },
+                    labels: [
+                        'playwright-automation',
+                        'automated-test'
+                    ]
                 }
             }
         });
 
-        const responseText = await response.text();
-
         if (!response.ok()) {
             throw new Error(
-                `Jira API failed. Status: ${response.status()}. Response: ${responseText}`
+                `Jira issue creation failed: ${response.status()} - ${await response.text()}`
             );
         }
 
-        const result = JSON.parse(responseText);
+        const result = await response.json();
 
-        console.log('Jira bug created:', result.key);
+        console.log('Jira Bug Created:', result.key);
 
         return result.key;
 

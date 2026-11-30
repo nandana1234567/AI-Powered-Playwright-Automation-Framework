@@ -69,6 +69,32 @@ It includes reusable Page Object Model architecture, API validation, test fixtur
 - Automated test execution on push and pull requests
 - HTML test report artifact upload
 
+
+## Framework Architecture
+
+```mermaid
+flowchart TD
+    A["Playwright Test Suite<br/>TypeScript"] --> B["Test Execution Layer"]
+
+    B --> C["UI Automation - POM"]
+    B --> D["API Testing"]
+    B --> E["AI Agents"]
+    B --> F["Playwright MCP"]
+
+    C --> G["SauceDemo Application"]
+    D --> H["JSONPlaceholder API"]
+    E --> I["Test Planning and Generation"]
+    F --> J["Browser Interaction"]
+
+    B --> K["Jira Integration"]
+    K --> L["Automated Bug Reporting"]
+
+    B --> M["GitHub Actions CI/CD"]
+    M --> N["Cross-Browser Execution"]
+    M --> O["HTML Test Reports"]
+```
+
+
 ## Project Structure
 
 ```text

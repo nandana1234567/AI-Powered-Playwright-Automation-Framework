@@ -198,6 +198,12 @@ GitHub Actions automatically executes the Playwright test suite on pushes and pu
 
 Workflow: `.github/workflows/playwright.yml`
 
+## Test Execution Report
+
+The framework generates an interactive Playwright HTML report after test execution.
+
+![Playwright Test Report](docs/screenshots/playwright-test-report.png)
+
 ## Author
 
 **Nandana T**

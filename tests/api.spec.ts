@@ -65,8 +65,7 @@ test('PUT - Update user details', async ({ request }) => {
 });
 
 
-test('PUT - Update user details', async ({ request }) => {
-
+test('PUT - Update user details - Verify updated user', async ({ request }) => {
     const response = await request.put(
         'https://jsonplaceholder.typicode.com/users/1',
         {

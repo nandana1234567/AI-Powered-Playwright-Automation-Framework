@@ -1,0 +1,22 @@
+
+{
+  "compilerOptions": {
+    "target": "ESNext",
+    "module": "Node16",
+    "moduleResolution": "Node16",
+    "strict": true,
+    "esModuleInterop": true,
+    "forceConsistentCasingInFileNames": true,
+    "skipLibCheck": true,
+    "types": ["node"],
+    "resolveJsonModule": true
+  },
+  "include": [
+    "tests",
+    "pages",
+    "fixtures",
+    "jira",
+    "reporters",
+    "playwright.config.ts"
+]
+}

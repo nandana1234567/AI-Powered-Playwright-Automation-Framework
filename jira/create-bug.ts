@@ -7,17 +7,20 @@ export async function createJiraBug(
     errorMessage: string
 ): Promise<string> {
 
-    const jira = await connectJira();
+    const jiraRequest = await connectJira();
 
     try {
 
-        const response = await jira.post('issue', {
+        const response = await jiraRequest.post('issue', {
             data: {
                 fields: {
                     project: {
-                        key: process.env.JIRA_PROJECT_KEY || 'PWA'
+                        key: process.env.JIRA_PROJECT_KEY
                     },
                     summary: summary,
+                    issuetype: {
+                        name: 'Bug'
+                    },
                     description: {
                         type: 'doc',
                         version: 1,
@@ -27,7 +30,7 @@ export async function createJiraBug(
                                 content: [
                                     {
                                         type: 'text',
-                                        text: `Failed Test: ${testName}`
+                                        text: `Test Case: ${testName}`
                                     }
                                 ]
                             },
@@ -42,30 +45,22 @@ export async function createJiraBug(
                             }
                         ]
                     },
-                    issuetype: {
-                        name: 'Bug'
-                    },
-                    labels: [
-                        'playwright-automation',
-                        'automated-test'
-                    ]
+                    labels: ['Playwright-Automation']
                 }
             }
         });
 
         if (!response.ok()) {
             throw new Error(
-                `Jira issue creation failed: ${response.status()} - ${await response.text()}`
+                `Jira bug creation failed: ${response.status()} ${await response.text()}`
             );
         }
 
         const result = await response.json();
 
-        console.log('Jira Bug Created:', result.key);
-
         return result.key;
 
     } finally {
-        await disconnectJira();
+        await disconnectJira(jiraRequest);
     }
 }

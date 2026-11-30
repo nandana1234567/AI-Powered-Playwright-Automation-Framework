@@ -1,10 +1,9 @@
 
-import { request, APIRequestContext } from '@playwright/test';
+import { request, type APIRequestContext } from '@playwright/test';
 import 'dotenv/config';
 
-let jiraRequest: APIRequestContext;
+export async function connectJira(): Promise<APIRequestContext> {
 
-export async function connectJira() {
     const email = process.env.JIRA_EMAIL;
     const token = process.env.JIRA_API_TOKEN;
     const baseURL = process.env.JIRA_BASE_URL;
@@ -15,7 +14,7 @@ export async function connectJira() {
 
     const auth = Buffer.from(`${email}:${token}`).toString('base64');
 
-    jiraRequest = await request.newContext({
+    const jiraRequest = await request.newContext({
         baseURL: `${baseURL.replace(/\/+$/, '')}/rest/api/3/`,
         extraHTTPHeaders: {
             Authorization: `Basic ${auth}`,
@@ -29,8 +28,9 @@ export async function connectJira() {
     return jiraRequest;
 }
 
-export async function disconnectJira() {
-    if (jiraRequest) {
-        await jiraRequest.dispose();
-    }
+export async function disconnectJira(
+    jiraRequest: APIRequestContext
+): Promise<void> {
+
+    await jiraRequest.dispose();
 }
